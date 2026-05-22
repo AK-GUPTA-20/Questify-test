@@ -180,18 +180,26 @@ export default function TripFlow() {
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-6">
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-        <motion.button
-          onClick={() => navigate('/dashboard')}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border glass hover:bg-white/5 cursor-pointer mb-4"
-          style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
-          whileHover={{ x: -2, color: 'var(--text-primary)', borderColor: 'var(--accent-tripflow)', boxShadow: '0 0 10px var(--glow-tripflow)' }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <ArrowLeft size={12} /> Back
-        </motion.button>
-        <h1 className="font-syne text-3xl font-black text-white">TripFlow <span className="gradient-text-sky">Planner</span></h1>
-        <p className="text-muted text-sm mt-1">AI-powered travel planning — routes, budgets, tips in one go</p>
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <motion.button
+            onClick={() => navigate('/dashboard')}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border glass hover:bg-white/5 cursor-pointer mb-4"
+            style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            whileHover={{ x: -2, color: 'var(--text-primary)', borderColor: 'var(--accent-tripflow)', boxShadow: '0 0 10px var(--glow-tripflow)' }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <ArrowLeft size={12} /> Back
+          </motion.button>
+          <h1 className="font-syne text-4xl font-black text-white flex items-center gap-3">
+            TripFlow <span className="gradient-text-sky">Planner</span>
+            <div className="px-2 py-0.5 rounded-md bg-sky/10 border border-sky/20 text-[10px] text-sky font-mono tracking-widest uppercase">Pro</div>
+          </h1>
+          <p className="text-muted text-sm mt-2 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky animate-pulse" />
+             AI-powered travel planning — routes, budgets, and local secrets.
+          </p>
+        </div>
       </motion.div>
 
       {store.isDemoMode && (
@@ -240,7 +248,7 @@ export default function TripFlow() {
                 <div className="flex gap-2 flex-wrap">
                   {TRAVEL_MODES.map(opt => (
                     <button key={opt.value} onClick={() => store.setInputs({ travelMode: opt.value })}
-                      className={`flex-1 min-w-[70px] py-2 rounded-xl text-xs font-mono transition-all ${
+                      className={`flex-1 min-w-17.5 py-2 rounded-xl text-xs font-mono transition-all ${
                         store.inputs.travelMode === opt.value ? 'bg-sky/15 text-sky border border-sky/30' : 'glass text-muted border border-white/8'
                       }`}>
                       {opt.emoji} {opt.label}
@@ -260,8 +268,16 @@ export default function TripFlow() {
                 </div>
               </div>
 
-              <button onClick={handlePlan} disabled={store.isLoading || store.isStreaming} className="btn btn-primary w-full justify-center">
-                {store.isStreaming ? 'Planning...' : 'Plan My Trip'}
+              <button 
+                onClick={handlePlan} 
+                disabled={store.isLoading || store.isStreaming} 
+                className="w-full py-3 rounded-xl bg-sky text-black font-bold font-syne flex items-center justify-center gap-2 hover:scale-[1.02] transition-all shadow-[0_0_20px_rgba(96,165,250,0.3)] disabled:opacity-50 disabled:scale-100"
+              >
+                {store.isStreaming ? (
+                  <><Plane className="animate-bounce" size={18} /> Gathering local intel...</>
+                ) : (
+                  <><Sparkles size={18} /> Plan My Ultimate Trip</>
+                )}
               </button>
             </div>
           </GlassCard>
@@ -283,7 +299,7 @@ export default function TripFlow() {
               <div className="grid grid-cols-2 gap-2 mt-2">
                 {budgetData.map((d, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs">
-                    <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: Object.values(BUDGET_COLORS)[i % 4] }} />
+                    <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: Object.values(BUDGET_COLORS)[i % 4] }} />
                     <span className="text-muted">{d.name}</span>
                   </div>
                 ))}
@@ -326,7 +342,7 @@ export default function TripFlow() {
               {plan.weatherAdvisory && (
                 <GlassCard className="border border-white/8 relative overflow-hidden">
                   <div className="flex gap-4 items-start">
-                    <div className="p-3 bg-white/5 rounded-xl border border-white/10 flex-shrink-0">
+                    <div className="p-3 bg-white/5 rounded-xl border border-white/10 shrink-0">
                       {getWeatherIcon(plan.weatherAdvisory)}
                     </div>
                     <div>
@@ -359,7 +375,7 @@ export default function TripFlow() {
                     </div>
                     {plan[`${activeRouteTab}Route`].steps?.map((step, i) => (
                       <div key={i} className="flex items-start gap-3 text-sm">
-                        <span className="w-6 h-6 rounded-full bg-sky/10 border border-sky/20 flex items-center justify-center text-xs font-mono text-sky flex-shrink-0">{i + 1}</span>
+                        <span className="w-6 h-6 rounded-full bg-sky/10 border border-sky/20 flex items-center justify-center text-xs font-mono text-sky shrink-0">{i + 1}</span>
                         <span className="text-subtle">{step}</span>
                       </div>
                     ))}
@@ -415,9 +431,9 @@ export default function TripFlow() {
                           className="flex items-center gap-3 cursor-pointer flex-1"
                         >
                           {item.checked ? (
-                            <CheckSquare size={16} className="text-sky flex-shrink-0" />
+                            <CheckSquare size={16} className="text-sky shrink-0" />
                           ) : (
-                            <Square size={16} className="text-muted flex-shrink-0" />
+                            <Square size={16} className="text-muted shrink-0" />
                           )}
                           <span className={`text-xs select-none transition-all ${item.checked ? 'text-muted line-through' : 'text-subtle'}`}>
                             {item.text}

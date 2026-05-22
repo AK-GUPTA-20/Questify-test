@@ -14,7 +14,6 @@ const MODE_META = {
 
 /** Pull a readable summary string from the session.input object */
 function getInputSummary(rawInput) {
-  console.log("getInputSummary rawInput:", rawInput);
   if (!rawInput) return '';
   
   let input = rawInput;

@@ -38,9 +38,9 @@ function StepCard({ step, onCycle, onBreakdown, onExplain, index }) {
   };
 
   const STATUS_ICONS = {
-    pending: <div className="w-5 h-5 rounded-full border-2 border-white/20" />,
-    in_progress: <div className="w-5 h-5 rounded-full border-2 border-sky bg-sky/20 flex items-center justify-center"><div className="w-2 h-2 rounded-full bg-sky" /></div>,
-    done: <div className="w-5 h-5 rounded-full bg-mint border-2 border-mint flex items-center justify-center"><svg viewBox="0 0 12 12" fill="none" className="w-3 h-3"><path d="M2 6l3 3 5-5" stroke="#080C14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></div>,
+    pending: <div className="w-5 h-5 rounded-full border-2 border-white/20 hover:border-white/40 transition-colors" />,
+    in_progress: <div className="w-5 h-5 rounded-full border-2 border-sky bg-sky/20 flex items-center justify-center relative"><div className="absolute inset-0 rounded-full border-2 border-sky animate-ping opacity-30" /><div className="w-2 h-2 rounded-full bg-sky" /></div>,
+    done: <div className="w-5 h-5 rounded-full bg-mint border-2 border-mint flex items-center justify-center shadow-[0_0_10px_rgba(110,231,183,0.3)]"><svg viewBox="0 0 12 12" fill="none" className="w-3 h-3"><path d="M2 6l3 3 5-5" stroke="#080C14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></div>,
   };
 
   return (
@@ -48,14 +48,14 @@ function StepCard({ step, onCycle, onBreakdown, onExplain, index }) {
       transition={{ delay: index * 0.05 }}
       className={`glass rounded-2xl border transition-all duration-200 ${STATUS_STYLES[step.status]}`}>
       <div className="flex items-start gap-3 p-4">
-        <div {...attributes} {...listeners} className="cursor-grab mt-0.5 flex-shrink-0">
+        <div {...attributes} {...listeners} className="cursor-grab mt-0.5 shrink-0">
           <div className="grid grid-cols-2 gap-0.5">{[...Array(6)].map((_, i) => <div key={i} className="w-1 h-1 rounded-full bg-white/20" />)}</div>
         </div>
-        <button onClick={() => onCycle(step.id)} className="mt-0.5 flex-shrink-0">{STATUS_ICONS[step.status]}</button>
+        <button onClick={() => onCycle(step.id)} className="mt-0.5 shrink-0">{STATUS_ICONS[step.status]}</button>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <h4 className={`font-syne font-bold text-sm ${step.status === 'done' ? 'line-through text-muted' : 'text-white'}`}>{step.title}</h4>
-            <span className="text-xs text-muted font-mono whitespace-nowrap flex-shrink-0">~{step.estimatedTime}</span>
+            <span className="text-xs text-muted font-mono whitespace-nowrap shrink-0">~{step.estimatedTime}</span>
           </div>
           <button onClick={() => setExpanded(p => !p)} className="flex items-center gap-1 text-xs text-muted hover:text-white mt-1">
             {expanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />} details
@@ -85,7 +85,7 @@ function StepCard({ step, onCycle, onBreakdown, onExplain, index }) {
               {step.subSteps?.length > 0 && (
                 <ul className="space-y-1">{step.subSteps.map((ss, i) => (
                   <li key={i} className="flex items-start gap-2 text-xs text-subtle">
-                    <div className="w-1.5 h-1.5 rounded-full bg-violet/60 mt-1.5 flex-shrink-0" />{ss.title}
+                    <div className="w-1.5 h-1.5 rounded-full bg-violet/60 mt-1.5 shrink-0" />{ss.title}
                   </li>
                 ))}</ul>
               )}
@@ -210,18 +210,26 @@ export default function TaskPilot() {
     <div className={`p-6 mx-auto space-y-6 ${plan ? 'max-w-5xl' : 'max-w-3xl'}`}>
       {showConfetti && <Confetti recycle={false} numberOfPieces={300} colors={['#C084FC', '#6EE7B7', '#F59E0B', '#60A5FA']} />}
 
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-        <motion.button
-          onClick={() => navigate('/dashboard')}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border glass hover:bg-white/5 cursor-pointer mb-4"
-          style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
-          whileHover={{ x: -2, color: 'var(--text-primary)', borderColor: 'var(--accent-taskpilot)', boxShadow: '0 0 10px var(--glow-taskpilot)' }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <ArrowLeft size={12} /> Back
-        </motion.button>
-        <h1 className="font-syne text-3xl font-black text-white">TaskPilot <span className="gradient-text-violet">Planner</span></h1>
-        <p className="text-muted text-sm mt-1">Goals crushed. Daily.</p>
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <motion.button
+            onClick={() => navigate('/dashboard')}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border glass hover:bg-white/5 cursor-pointer mb-4"
+            style={{ borderColor: 'var(--border-default)', color: 'var(--text-secondary)' }}
+            whileHover={{ x: -2, color: 'var(--text-primary)', borderColor: 'var(--accent-taskpilot)', boxShadow: '0 0 10px var(--glow-taskpilot)' }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <ArrowLeft size={12} /> Back
+          </motion.button>
+          <h1 className="font-syne text-4xl font-black text-white flex items-center gap-3">
+            TaskPilot <span className="gradient-text-violet">Planner</span>
+            <div className="px-2 py-0.5 rounded-md bg-violet/10 border border-violet/20 text-[10px] text-violet font-mono tracking-widest uppercase">Pro</div>
+          </h1>
+          <p className="text-muted text-sm mt-2 max-w-xl flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-violet animate-pulse" />
+            Intelligent task breakdown and execution. Turn overwhelming goals into actionable steps.
+          </p>
+        </div>
       </motion.div>
 
       {store.isDemoMode && (
@@ -276,7 +284,7 @@ export default function TaskPilot() {
                   <p className="text-xs text-muted mt-2 font-mono">Est. {plan.totalEstimatedTime}</p>
                 </div>
                 {/* Circular progress */}
-                <div className="relative w-16 h-16 flex-shrink-0">
+                <div className="relative w-16 h-16 shrink-0">
                   <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
                     <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
                     <circle cx="32" cy="32" r="26" fill="none" stroke="#C084FC" strokeWidth="6"
@@ -292,7 +300,7 @@ export default function TaskPilot() {
                 <div className="mt-4 space-y-1">
                   {plan.warnings.map((w, i) => (
                     <div key={i} className="flex items-start gap-2 text-xs text-amber">
-                      <AlertTriangle size={12} className="mt-0.5 flex-shrink-0" />{w}
+                      <AlertTriangle size={12} className="mt-0.5 shrink-0" />{w}
                     </div>
                   ))}
                 </div>
